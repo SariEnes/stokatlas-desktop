@@ -20,7 +20,12 @@ Bu depo yalnızca kurulum dosyasını içerir.
 
 ## Güncelleme
 
-Yeni sürümü aynı şekilde indirip açın; "güncellensin mi?" sorusuna **Evet** deyin.
+Uygulama kendini **otomatik** günceller: Stok Atlas onu kullandığında (en fazla 6 saatte bir) yeni sürüm olup
+olmadığına bakar, varsa indirip doğrular ve sessizce kurar; bir sonraki aramada yeni sürüm çalışır. Sizin bir şey
+yapmanız gerekmez.
+
+0.2.0'dan eski bir sürüm kuruluysa bir kez elle güncelleyin: yeni sürümü yukarıdaki gibi indirip açın,
+"güncellensin mi?" sorusuna **Evet** deyin. Sonrası otomatiktir.
 
 ## Kaldırma
 
@@ -30,7 +35,9 @@ Yeni sürümü aynı şekilde indirip açın; "güncellensin mi?" sorusuna **Eve
 
 - Yalnızca Stok Atlas Chrome eklentisi istediğinde çalışır; arka planda sürekli açık kalmaz, pencere açmaz.
 - Aramayı, tedarikçinin sizin açtığınız ve giriş yaptığınız programında yapar. Şifrenizi okumaz, saklamaz,
-  hiçbir yere göndermez; internete kendisi bağlanmaz.
+  hiçbir yere göndermez.
+- İnternete yalnızca güncelleme için bağlanır: bu depodan sürüm bilgisini okur ve yeni sürümü indirir. Arama,
+  ürün veya kullanıcı bilgisi göndermez. İndirilen sürüm, Stok Atlas'ın imzası ve SHA-256 özeti doğrulanmadan kurulmaz.
 - Arama sırasında panoyu kısa süre kullanır ve sonra eski içeriğini geri koyar.
 - Dosyanın doğruluğu: her sürümün yanında `StokAtlas-Kurulum.exe.sha256` vardır
   (PowerShell: `Get-FileHash StokAtlas-Kurulum.exe`).
