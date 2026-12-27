@@ -1,7 +1,8 @@
 # Stok Atlas masaüstü uygulaması
 
 Stok Atlas'ın, bilgisayarınızdaki tedarikçi **masaüstü programlarında** (ör. Atlas Otomotiv) arama yapabilmesini
-sağlayan küçük Windows uygulaması. Web sitesi olan tedarikçiler için gerekmez.
+sağlayan küçük Windows uygulaması. Girişi bilgisayardaki programından yapılan tedarikçilerde (ör. Oylum, Altay) kapanan
+oturumu da kendiliğinden açar. Diğer web tedarikçileri için gerekmez.
 
 Bu depo yalnızca kurulum dosyasını içerir.
 
@@ -34,8 +35,8 @@ yapmanız gerekmez.
 ## Ne yapar, ne yapmaz
 
 - Yalnızca Stok Atlas Chrome eklentisi istediğinde çalışır; arka planda sürekli açık kalmaz, pencere açmaz.
-- Aramayı, tedarikçinin sizin açtığınız ve giriş yaptığınız programında yapar. Şifrenizi okumaz, saklamaz,
-  hiçbir yere göndermez.
+- Aramayı tedarikçinin kendi programında yapar. Oturum kapalıysa programı açar ve programın kendi “Giriş” düğmesine
+  basar; şifreniz o programda kayıtlı olmalıdır. Şifrenizi okumaz, yazmaz, saklamaz, hiçbir yere göndermez.
 - İnternete yalnızca güncelleme için bağlanır: bu depodan sürüm bilgisini okur ve yeni sürümü indirir. Arama,
   ürün veya kullanıcı bilgisi göndermez. İndirilen sürüm, Stok Atlas'ın imzası ve SHA-256 özeti doğrulanmadan kurulmaz.
 - Arama sırasında panoyu kısa süre kullanır ve sonra eski içeriğini geri koyar.
