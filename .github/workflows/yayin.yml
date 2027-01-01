@@ -1,0 +1,23 @@
+name: Sürümü yayınla
+on:
+  push:
+    tags: ['yayinla-v0.5.0*', 'prova-v0.5.0*']
+permissions:
+  contents: write
+jobs:
+  yayin:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    env:
+      GH_TOKEN: ${{ github.token }}
+      REPO: ${{ github.repository }}
+    steps:
+      - name: The draft holds the expected files
+        run: |
+          gh api "repos/$REPO/releases" --jq '.[]|select(.tag_name=="v0.5.0")' > r.json
+          test "$(jq '.assets|length' r.json)" = 4
+          test "$(jq -r '.assets[]|select(.name=="StokAtlas-Kurulum.exe")|.digest' r.json)" = "sha256:639817006f1ac46d652c8c237516ac7444f187d09c12f8b8a247da92cc1606c8"
+          echo "draft: $(jq .draft r.json)"
+      - name: Make it public
+        if: startsWith(github.ref_name, 'yayinla-')
+        run: gh release edit v0.5.0 -R "$REPO" --draft=false --latest
